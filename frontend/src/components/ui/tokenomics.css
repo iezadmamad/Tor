@@ -1,0 +1,33 @@
+.tokenomics-container { 
+    display: flex;
+    align-items: center; 
+    justify-content: center; 
+    gap: 4rem; 
+    flex-wrap: wrap; 
+    width: 100%; 
+    padding: 2rem; 
+    z-index: 10;
+    position: relative;
+    transition: filter 0.5s ease-in-out;
+    will-change: filter;
+}
+.pie-chart-container { position: relative; display: flex; justify-content: center; align-items: center; width: 250px; height: 250px; }
+.pie-chart-svg { width: 100%; height: 100%; transform: scaleY(-1); }
+.pie-chart-center { position: absolute; width: 150px; height: 150px; background: var(--dark-bg); border-radius: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; font-size: 0.9rem; color: var(--text-muted); overflow: hidden; }
+.pie-chart-center span { font-family: var(--font-heading); font-size: 2.5rem; font-weight: 700; color: white; }
+.token-details { text-align: left; }
+.token-details h3 { font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 0.5rem; }
+.token-details p { margin-bottom: 1.5rem; font-style: italic; color: var(--text-muted); }
+.tokenomics-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; background-color: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 10px; overflow: hidden; }
+.tokenomics-table th, .tokenomics-table td { padding: 1rem; text-align: left; }
+.tokenomics-table th { color: var(--gold); border-bottom: 1px solid var(--glass-border); font-size: 0.9rem; text-transform: uppercase; }
+.tokenomics-table td { color: var(--text-light); display: flex; align-items: center; }
+.tokenomics-table td:last-child { display: table-cell; text-align: right; font-family: 'Courier New', monospace; font-weight: bold; }
+.tokenomics-table tbody tr:not(:last-child) td { border-bottom: 1px solid var(--glass-border); }
+.dot { min-width: 12px; height: 12px; border-radius: 50%; margin-right: 10px; display: inline-block; }
+
+@media screen and (max-width: 768px) {
+    .tokenomics-container { gap: 2rem; flex-direction: column; }
+    .token-details { text-align: center; }
+    .token-details table { display: inline-block; text-align: left; }
+}

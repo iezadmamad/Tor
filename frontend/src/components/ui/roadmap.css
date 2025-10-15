@@ -1,0 +1,52 @@
+.roadmap-container { position: relative; width: 100%; max-width: 800px; margin: 0 auto; padding: 2rem 0; }
+.roadmap-container::after {
+  content: ''; position: absolute; width: 2px; background-color: var(--glass-border);
+  top: 0; bottom: 0; left: 50%; margin-left: -1px;
+}
+.roadmap-item {
+  padding: 10px 40px; position: relative; width: 50%; box-sizing: border-box;
+}
+.roadmap-container { display: flex; flex-direction: column; align-items: flex-start; }
+.roadmap-item:nth-child(even) { align-self: flex-end; }
+.roadmap-item::after {
+  content: ''; position: absolute; width: 18px; height: 18px;
+  background-color: var(--dark-bg); border: 3px solid var(--gold);
+  top: 30px; border-radius: 50%; z-index: 1;
+  box-shadow: 0 0 10px var(--gold);
+}
+.roadmap-item:nth-child(odd)::after { right: -9px; }
+.roadmap-item:nth-child(even)::after { left: -9px; }
+
+.roadmap-content {
+  padding: 25px 35px; /* Increased padding */
+  min-height: 150px; /* Added min-height */
+  display: flex; flex-direction: column; justify-content: center;
+  background: var(--glass-bg); position: relative; border-radius: 10px; border: 1px solid var(--glass-border);
+}
+.roadmap-item:nth-child(even) .roadmap-content { text-align: left; }
+.roadmap-item:nth-child(odd) .roadmap-content { text-align: right; }
+
+.roadmap-time { font-weight: bold; color: var(--gold); margin-bottom: 0.5rem; display: block; }
+.roadmap-content h3 { font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--text-light); }
+.roadmap-content p { font-size: 0.9rem; line-height: 1.5; color: var(--text-muted); }
+
+/* Responsive Roadmap */
+@media screen and (max-width: 768px) {
+  .roadmap-container::after {
+    left: 30px;
+  }
+  .roadmap-item {
+    width: 100%;
+    padding-left: 70px;
+    padding-right: 15px;
+  }
+  .roadmap-item:nth-child(even) {
+    align-self: flex-start; /* Reset for single column */
+  }
+  .roadmap-item:nth-child(odd)::after, .roadmap-item:nth-child(even)::after {
+    left: 21px; /* Move all dots to the left line */
+  }
+  .roadmap-item:nth-child(odd) .roadmap-content, .roadmap-item:nth-child(even) .roadmap-content {
+    text-align: left; /* All content aligns left */
+  }
+}
